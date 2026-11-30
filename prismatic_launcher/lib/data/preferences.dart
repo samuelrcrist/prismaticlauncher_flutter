@@ -11,6 +11,7 @@ Future<void> initPrefs() async {
   String jsonString = jsonEncode(prefs);
   final file = File('preferences.json');
   await file.writeAsString(jsonString);
+  print('Preferences saved to: ${file.absolute.path}');
 }
 
 
