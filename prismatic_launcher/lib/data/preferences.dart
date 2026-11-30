@@ -33,3 +33,9 @@ String setPlatformPath() {
   return "Not found";
 
 }
+
+Future<Map<String, dynamic>> readPrefs() async {
+  final file = File("preferences.json");
+  final prefs = await file.readAsString();
+  return jsonDecode(prefs) as Map<String, dynamic>;
+}

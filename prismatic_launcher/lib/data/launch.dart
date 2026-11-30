@@ -1,17 +1,29 @@
 import 'dart:io';
 
-String winPath = r"E:\SteamLibrary\steamapps\common\Stardew Valley";
+import '../data/preferences.dart';
+
 
 Future<void> launchGame(bool isModded) async {
-  final steam = 'steam://run/413150';
+  final prefs = await readPrefs();
+  final gamePath = prefs['gamePath'];
+
   if(Platform.isWindows) {
-    if(isModded) {
-      await Process.run('cmd', ['/c', 'start', '', '$winPath\\StardewModdingAPI.exe'],
-      workingDirectory: winPath);
-    }else{
-      await Process.run('cmd', ['/c', 'start', steam]);
+    if (isModded) {
+      await Process.start(
+        '$gamePath\\StardewModdingAPI.exe',
+        [],
+        workingDirectory: gamePath,
+        mode: ProcessStartMode.detached);
+    } else {
+      await Process.start(
+        '$gamePath\\Stardew Valley.exe',
+        [],
+        workingDirectory: gamePath,
+        mode: ProcessStartMode.detached);
     }
   }
+
+
 }
 
 
