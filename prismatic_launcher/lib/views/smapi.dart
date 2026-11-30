@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/preferences.dart';
+
 class SMAPIpage extends StatefulWidget {
   const SMAPIpage({ super.key });
 
@@ -17,8 +19,9 @@ class _SMAPIpageState extends State<SMAPIpage> {
   @override
   void initState() {
     super.initState();
-    _SMAPIversion = _getSMAPIVersion();
+    _SMAPIversion = _getSMAPIVersion(platformPath);
   }
+  String platformPath = setPlatformPath();
 
   @override
   Widget build(BuildContext context) {
@@ -51,10 +54,10 @@ class _SMAPIpageState extends State<SMAPIpage> {
   }
 }
 
-Future<String?> _getSMAPIVersion() async {
-  if(Platform.isWindows && await Directory(winPath).exists()){
+Future<String?> _getSMAPIVersion(String platformPath) async {
+  if(Platform.isWindows && await Directory(platformPath).exists()){
     for(final mod in ['ConsoleCommands', 'SaveBackup']) {
-      final versionInModFile = File('$winPath/mods/$mod/manifest.json');
+      final versionInModFile = File('$platformPath/mods/$mod/manifest.json');
       if (!await versionInModFile.exists()) continue;
 
       final json = jsonDecode(await versionInModFile.readAsString()) as Map<String, dynamic>;

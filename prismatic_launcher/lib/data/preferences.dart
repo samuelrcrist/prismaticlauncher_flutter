@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-void initPrefs() async {
-  String platformPath;
-  platformPath = _setPlatformPath();
+Future<void> initPrefs() async {
+  String? platformPath;
+  platformPath = setPlatformPath();
 
   Map<String, dynamic> prefs = {
     'gamePath' : platformPath,
@@ -14,18 +14,19 @@ void initPrefs() async {
 }
 
 
-String _setPlatformPath() {
+String setPlatformPath() {
+  final String? home = Platform.environment['HOME'];
   String path;
   if (Platform.isWindows) {
     path = r"C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley";
     return path;
   }
   if(Platform.isMacOS) {
-    path = r"~/Library/Application Support/Steam/steamapps/common/Stardew Valley/Contents/MacOS";
+    path = "$home/Library/Application Support/Steam/steamapps/common/Stardew Valley/Contents/MacOS";
     return path;
   }
   if(Platform.isLinux) {
-    path = r" ~/.local/share/Steam/steamapps/common/Stardew Valley";
+    path = "$home/.local/share/Steam/steamapps/common/Stardew Valley";
   }
   
   return "Not found";

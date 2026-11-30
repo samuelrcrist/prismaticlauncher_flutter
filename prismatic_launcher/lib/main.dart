@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'views/home.dart';
 import 'views/smapi.dart';
+import 'data/preferences.dart';
 
-void main() {
+Future<void> main() async {
+  await initPrefs();
   runApp(const PrismaticLauncher());
 }
 
